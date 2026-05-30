@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Sayang ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe4ec,#ffc1d6);
+    overflow-x:hidden;
+    font-family:'Poppins',sans-serif;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:450px;
+    padding:30px;
+    border-radius:30px;
+    text-align:center;
+    background:rgba(255,255,255,0.95);
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.hidden{
+    display:none;
+}
+
+h1,h2{
+    font-family:'Dancing Script',cursive;
+    color:#d81b60;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    padding:12px 25px;
+    margin:8px;
+    border-radius:50px;
+    background:#d81b60;
+    color:white;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#message-container{
+    margin-top:20px;
+    padding:15px;
+    border-radius:15px;
+    background:#fff0f5;
+    max-height:500px;
+    overflow-y:auto;
+}
+
+.main-photo,
+.gift-image{
+    width:100%;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+/* CALCULATE */
+
+#love-counter{
+    padding:20px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+}
+
+.counter-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.counter-item{
+    text-align:center;
+}
+
+.counter-number{
+    font-size:40px;
+    color:#d81b60;
+    font-family:'Dancing Script',cursive;
+}
+
+.counter-label{
+    font-size:14px;
+    color:#444;
+}
+
+.live-time{
+    font-size:32px;
+    color:#d81b60;
+    margin:15px 0;
+    font-family:'Dancing Script',cursive;
+}
+
+.date-love{
+    font-size:26px;
+    color:#d81b60;
+    font-family:'Dancing Script',cursive;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MAIN -->
+<div class="container" id="main">
+
+    <h1>Hai Sayang ❤️</h1>
+
+    <p style="margin:15px 0;">
+        Baby ada sesuatu yang istimewa untuk awak hari ni...
+    </p>
+
+    <button onclick="startSurprise()">
+        Klik Sini 💕
+    </button>
+
+</div>
+
+<!-- SURPRISE -->
+<div class="container hidden" id="surprise">
+
+    <img src="sayang.jpg" class="main-photo">
+
+    <h2>Happy Birthday Afrina Batrisyia 🎂❤️</h2>
+
+    <p>
+        Semoga hari istimewa ini penuh dengan kebahagiaan dan senyuman.
+    </p>
+
+    <button onclick="showMessage('surat')">
+        💌 Baca Surat
+    </button>
+
+    <button onclick="showMessage('hadiah')">
+        🎁 Hadiah
+    </button>
+
+    <button onclick="showMessage('calculate')">
+        ⏳ Calculate
+    </button>
+
+    <button onclick="playVideo()">
+        ✨ Surprise Part
+    </button>
+
+    <div id="message-container"></div>
+
+</div>
+
+<!-- MUSIC -->
+<audio id="music" loop>
+    <source src="setia.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const main = document.getElementById("main");
+const surprise = document.getElementById("surprise");
+const music = document.getElementById("music");
+const box = document.getElementById("message-container");
+
+/* START */
+function startSurprise(){
+
+    main.classList.add("hidden");
+
+    surprise.classList.remove("hidden");
+
+    music.play().catch(()=>{});
+}
+
+/* MESSAGE */
+function showMessage(type){
+
+    if(type === "surat"){
+
+        box.innerHTML = `
+        <h3>💌 Untuk Sayang</h3>
+        <br>
+
+        <p style="line-height:1.8;color:#555;">
+
+        Happy birthday sayang, my little princess❤
+
+        <br><br>
+
+        I love you, always, sampai bila-bila pon. Tak akan berhenti, baby tetap sayang
+
+        <br><br>
+
+        Terima kasih jugak terima boyftiend yang tak semenggah ni. In my opinion lah, I partner paling teruk yang you pernah ada
+
+        <br><br>
+
+        I'm sorry, setiap kali minta maaf mesti ulang balik, setiap kali minta maaf mesti orang ulang balik, semua gaduh orang punca, jangan cakap tak lah, you know that... memang orang lah punca
+
+        <br><br>
+
+        Minta maaf sampai terpaksa tahan rasa sakit hati, lepasni orang akan lebih berhati-hati, baby bukan nak sama kan sayang dengan diorang yang sebelum ni, tapi nak ikutkan diorang semua tinggalkan baby atas satu kesalahan, jadi kalau nak cakap siapa yang memang masalah diantara kita berdua, baby lah orang nya
+
+        <br><br>
+
+        Jelous tak tentu pasal, sampai nak kontrol itu ini, pasal game nak marah2, alasan sebab "nak sama rank"
+
+        <br><br>
+
+        Pengecut... asyik sayang je nak approach orang dulu bila dah gaduh, tak reti nak pujuk, tak peka, mak cakap orang memang tak sesuai nak ada partner, mak cakap orang tak peka dengan perasaan orang lain, betul cakap mak. Mulut tak reti nak jaga asyik cakap benda yang menyakitkan hati
+
+        <br><br>
+
+        Demi Allah baby sayang dia, baby tak pernah mengeluh sayang nak merajuk sebab nak attention nak kena pujuk, tapi everytime you merajuk tiba-tiba I tak tau nak react macam mana, blur tambah blank, kadang tu balik kerja penat, mak asyik cakap pasal nak berpisah dengan ayah, kadang tkde niat nak biarkan sayang sorang2
+
+        <br><br>
+
+        Minta maaf juga, asyik pikir pasal hal family baby je, yelaaa sayang selalu cakap bukan baby je ada masalah, minta maaf
+
+        <br><br>
+
+        Baby syukur dapat mengenali sayang ni, special sangat...
+
+        <br><br>
+
+        Mesti sayang tak expect kan? Masa kenal macam "okay" sekali dah makin kenal makin hari makin barua perangai makin bodoh, annoying, jelous tak tentu pasal
+
+        <br><br>
+
+        Macam yang baby cakap... kalau sayang tak bahagia tak rasa seronok bagitau je, baby minta maaf mesti banyak kecewa kan? Sampai nak kena tahan rasa tiap-tiap hari?
+
+        <br><br>
+
+        Anyway I love you, I hope... you are happy with me... Happy 1 saat pon tkpe, baby tak kisah asalkan sayang happy dengan kehadiran baby yang tak semenggah ni
+
+        <br><br>
+
+        Sayang tak suka macam budak-budak? Jangan risau baby boleh jadi matang, terlalu matang, boleh. Jangan risau just say it and I will do it, cause I just want you to be happy, as long as you are happy then I'm okay with it
+
+        <br><br>
+
+        Happy birthday sayang, semoga impian awak tercapai, diberi kesihatan yang baik, rezeki yang melimpah and kebahagiaan yang sentiasa menemani awak
+
+        <br><br>
+
+        I love you princess❤
+
+        </p>
+        `;
+    }
+
+    else if(type === "hadiah"){
+
+        box.innerHTML = `
+
+        <img src="hadiah.jpg" class="gift-image">
+
+        <h3>🎁 Hadiah</h3>
+
+        <br>
+
+        <p style="line-height:1.8;color:#555;">
+
+        Ini hadiah daripada baby khas untuk sayang
+
+        <br><br>
+
+        Pastikan dapat tau, kalau tak dapat bagitau
+
+        <br><br>
+
+        Semoga suka lah, walaupon tak seberapa macam yang kawan2 sayang bagi, yang family bagi
+
+        <br><br>
+
+        Ingat tau yang sayang sangat istimewa dalam hidup baby ni
+
+        <br><br>
+
+        I love you today, tomorrow and forever. ❤
+
+        </p>
+        `;
+    }
+
+    else if(type === "calculate"){
+
+        box.innerHTML = `
+
+        <div id="love-counter">
+
+            <div class="counter-grid">
+
+                <div class="counter-item">
+                    <div class="counter-number" id="years">0</div>
+                    <div class="counter-label">year</div>
+                </div>
+
+                <div class="counter-item">
+                    <div class="counter-number" id="months">0</div>
+                    <div class="counter-label">month</div>
+                </div>
+
+                <div class="counter-item">
+                    <div class="counter-number" id="weeks">0</div>
+                    <div class="counter-label">week</div>
+                </div>
+
+                <div class="counter-item">
+                    <div class="counter-number" id="days">0</div>
+                    <div class="counter-label">day</div>
+                </div>
+
+            </div>
+
+            <div class="live-time" id="liveTime">
+                00:00:00
+            </div>
+
+            <div class="date-love">
+                ❤️ 06/02/2026 ❤️
+            </div>
+
+            <br>
+
+            <p style="
+            font-size:14px;
+            color:#555;
+            line-height:1.7;
+            ">
+            Kalau nak tau ni lah tempoh kita berdua bersama, hope we stay together forever okay? I love you ❤️
+            </p>
+
+        </div>
+        `;
+
+        const startDate = new Date(2026,1,6);
+
+        function updateCounter(){
+
+            const now = new Date();
+
+            let years = now.getFullYear() - startDate.getFullYear();
+            let months = now.getMonth() - startDate.getMonth();
+            let days = now.getDate() - startDate.getDate();
+
+            if(days < 0){
+
+                months--;
+
+                const prevMonth = new Date(
+                    now.getFullYear(),
+                    now.getMonth(),
+                    0
+                ).getDate();
+
+                days += prevMonth;
+            }
+
+            if(months < 0){
+
+                years--;
+
+                months += 12;
+            }
+
+            const weeks = Math.floor(days / 7);
+
+            days = days % 7;
+
+            const h = String(now.getHours()).padStart(2,'0');
+            const m = String(now.getMinutes()).padStart(2,'0');
+            const s = String(now.getSeconds()).padStart(2,'0');
+
+            document.getElementById("years").innerText = years;
+            document.getElementById("months").innerText = months;
+            document.getElementById("weeks").innerText = weeks;
+            document.getElementById("days").innerText = days;
+
+            document.getElementById("liveTime").innerText =
+            `${h}:${m}:${s}`;
+        }
+
+        updateCounter();
+
+        clearInterval(window.timer);
+
+        window.timer = setInterval(updateCounter,1000);
+    }
+}
+
+/* VIDEO */
+function playVideo(){
+
+    box.innerHTML = `
+
+    <video
+        id="inside-video"
+        controls
+        playsinline
+        style="
+        width:100%;
+        border-radius:20px;
+        margin-bottom:15px;
+        ">
+        <source src="surprise.mp4" type="video/mp4">
+    </video>
+
+    <p style="
+    color:#555;
+    line-height:1.7;
+    ">
+    Video ni khas untuk sayang ❤️
+
+    <br><br>
+
+    Thank you sebab masih bertahan dengan baby sampai sekarang.
+    </p>
+
+    `;
+
+    const insideVideo = document.getElementById("inside-video");
+
+    /* VIDEO PLAY = MUSIC STOP */
+    insideVideo.addEventListener("play", () => {
+
+        music.pause();
+    });
+
+    /* VIDEO HABIS = MUSIC SAMBUNG */
+    insideVideo.addEventListener("ended", () => {
+
+        music.play().catch(()=>{});
+    });
+
+}
+
+</script>
+
+</body>
+</html>
